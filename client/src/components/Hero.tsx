@@ -33,7 +33,7 @@ const Hero = () => {
   });
 
   return (
-    <section className="bg-[#0e0d0b] text-white pt-40 pb-14 px-6 lg:px-12">
+    <section className="bg-[#0e0d0b] text-white pt-50 pb-14 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-[1fr_auto] gap-16 items-end">
           <div>
@@ -45,8 +45,7 @@ const Hero = () => {
               className="text-5xl md:text-6xl lg:text-6xl font-semibold leading-[1.08] tracking-tight mb-8 max-w-6xl"
             >
               Accelerate your development,
-              <br />
-              outpace your risk.
+              <br /> outpace your risk.
             </animated.h1>
 
             <animated.div
@@ -56,9 +55,9 @@ const Hero = () => {
               }}
               className="max-w-2xl"
             >
-              <p className="text-xl md:text-2xl text-white/65 max-w-4xl leading-tight mb-30">
+              <p className="text-xl md:text-2xl text-white/65 max-w-4xl leading-tight mb-20">
                 Fractional Software Architecture & Technical Due Diligence for
-                seed to Series A startups.
+                seed to series A startups.
               </p>
             </animated.div>
 
@@ -69,14 +68,14 @@ const Hero = () => {
               }}
               className="mt-8 max-w-8xl items-center"
             >
-              <p className="text-lg text-center text-white/65 leading-relaxed mb-4">
+              <p className="text-lg text-center text-accent  leading-relaxed mb-4">
                 Assess your technical roadmap.
               </p>
 
               <div className="flex flex-col gap-4 mx-auto">
                 <a
                   href="#contact"
-                  className="mx-auto inline-flex items-center justify-center px-7 py-3.5 bg-[var(--accent)] text-white font-medium text-sm tracking-wide hover:bg-[#b86d08] transition-colors duration-150 min-w-100"
+                  className="mx-auto inline-flex items-center justify-center px-7 py-3.5 bg-accent text-white font-medium text-sm tracking-wide hover:bg-[#b86d08] transition-colors duration-150 min-w-100"
                 >
                   Schedule a Call
                 </a>

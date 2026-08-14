@@ -1,7 +1,7 @@
 const Services = () => {
   return (
-    <section className="py-24 px-6 lg:px-12 bg-[var(--muted)]">
-      <div className="grid md:grid-cols-3 gap-px bg-[var(--border)]">
+    <section className="py-24 px-6 lg:px-12 bg-background">
+      <div className="grid md:grid-cols-3 gap-px bg-border">
         {[
           {
             title: "Startup Architecture Assessment",

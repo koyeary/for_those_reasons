@@ -1,17 +1,17 @@
 const Process = () => {
   return (
-    <section className="py-24 px-6 lg:px-12 bg-[var(--background)]">
+    <section className="py-24 px-6 lg:px-12 bg-background">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-semibold leading-tight tracking-tight mb-4">
           Our process
         </h2>
 
-        <p className="text-lg text-[var(--muted-foreground)] max-w-2xl mb-14 leading-relaxed">
+        <p className="text-lg text-muted-foreground max-w-2xl mb-14 leading-relaxed">
           A structured assessment of your architecture, from existing systems to
           technical debt, flagging gaps and turning unknowns into knowns.
         </p>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-[var(--border)]">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-border">
           {[
             {
               n: "01",
@@ -48,7 +48,7 @@ const Process = () => {
                 {step.title}
               </h3>
 
-              <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {step.desc}
               </p>
             </div>

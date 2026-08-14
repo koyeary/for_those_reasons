@@ -10,17 +10,7 @@ import Problem from "./components/Problem";
 import Process from "./components/Process";
 import Pricing from "./components/Pricing";
 import Services from "./components/Services";
-
-const scores = [
-  { label: "Architecture Health", value: 92 },
-  { label: "Scalability", value: 61 },
-  { label: "Reliability", value: 78 },
-  { label: "Security", value: 80 },
-  { label: "Technical Debt", value: 52 },
-  { label: "Operational Readiness", value: 74 },
-  { label: "Change Readiness", value: 68 },
-  { label: "AI Readiness", value: 88 },
-];
+import { bandFor } from "./components/slides/scoreBands";
 
 const ScoreBar = ({
   label,
@@ -31,7 +21,7 @@ const ScoreBar = ({
   value: number;
   animate: boolean;
 }) => {
-  const color = value >= 80 ? "#34d399" : value >= 65 ? "#ca8a04" : "#be123c";
+  const color = bandFor(value).hex;
   return (
     <div className="py-4 ">
       <div className="flex justify-between items-baseline mb-2">
@@ -98,7 +88,6 @@ const App = () => {
       <Assessment
         scoresRef={scoresRef}
         scoresVisible={scoresVisible}
-        scores={scores}
         ScoreBar={ScoreBar}
       />
 
