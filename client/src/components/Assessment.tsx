@@ -1,76 +1,116 @@
-const Assessment = ({ scoresRef, scoresVisible, scores, ScoreBar }) => {
+import type { ComponentType, RefObject } from "react";
+import Carousel, { type CarouselSlide } from "./Carousel";
+import ScorecardSlide from "./slides/ScorecardSlide";
+import RiskRegisterSlide from "./slides/RiskRegisterSlide";
+import RoadmapSlide from "./slides/RoadmapSlide";
+//import DebtRegister from "./slides/DebtRegister";
+import {
+  SAMPLE_CLIENT,
+  sampleMetrics,
+  samplePhases,
+  sampleProjection,
+  sampleRisks,
+  sampleScores,
+} from "./sampleData";
+import type { Score, ScoreBarProps } from "./types";
+
+type AssessmentProps = {
+  scoresRef: RefObject<HTMLDivElement | null>;
+  scoresVisible: boolean;
+  scores: Score[];
+  ScoreBar: ComponentType<ScoreBarProps>;
+};
+
+const TOTAL_RISKS = 17;
+const RISKS_CLOSED = 9;
+
+const copy = {
+  eyebrow: "due diligence",
+  heading: "Readiness report",
+  lede: "A clear picture of where risk is accumulating, where architecture is strong, and how choices you make today will shape tomorrow's growth. Sample data.",
+  detail:
+    "In your executive summary, we score eight dimensions of architectural readiness. The full assessment goes deeper. You'll be able to identify constraints, risks, dependencies, and the decisions that matter most for your next stage of growth.",
+};
+
+const Assessment = ({
+  scoresRef,
+  scoresVisible,
+  ScoreBar,
+}: AssessmentProps) => {
+  const slides: CarouselSlide[] = [
+    {
+      id: "scorecard",
+      label: "Scorecard",
+      title: "Architecture readiness scorecard",
+      render: (active) => (
+        <ScorecardSlide
+          metrics={sampleMetrics}
+          scores={sampleScores}
+          ScoreBar={ScoreBar}
+          animate={scoresVisible && active}
+        />
+      ),
+    },
+    {
+      id: "risks",
+      label: "Risks",
+      title: "Top risks by exposure",
+      render: () => (
+        <RiskRegisterSlide risks={sampleRisks} totalRisks={TOTAL_RISKS} />
+      ),
+    },
+    /*     {
+      id: "techdebt",
+      label: "Tech Debt",
+      title: "Technical debt register",
+      render: () => <DebtRegister />,
+    }, */
+    {
+      id: "roadmap",
+      label: "Roadmap",
+      title: "Remediation roadmap",
+      render: (active) => (
+        <RoadmapSlide
+          phases={samplePhases}
+          projection={sampleProjection}
+          active={active}
+          risksClosed={RISKS_CLOSED}
+          totalRisks={TOTAL_RISKS}
+        />
+      ),
+    },
+  ];
+
   return (
     <section
       id="assessment"
-      className="py-24 px-6 lg:px-12 bg-[#0e0d0b] text-white"
+      className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-12 bg-[#0e0d0b] text-white"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <p className="font-mono-data text-[12px] text-white/40 tracking-widest uppercase mb-4">
-              Architecture Due Diligence
+      <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-5 gap-10 sm:gap-12 lg:gap-14 items-start">
+          <div className="lg:col-span-2 lg:sticky lg:top-24">
+            <p className="font-mono-data text-[11px] sm:text-[12px] text-white/40 tracking-wider sm:tracking-widest uppercase mb-4">
+              {copy.eyebrow}
             </p>
-
-            <h2 className="text-4xl md:text-5xl font-semibold tracking-tight mb-6">
-              Architecture Readiness Report
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight mb-5 sm:mb-6 text-balance">
+              {copy.heading}
             </h2>
-            <p className="text-white text-base text-xl leading-relaxed mb-6">
-              A clear picture of where risk is accumulating, where architecture
-              is strong, and how choices you make today will shape tomorrow's
-              growth.
+            <p className="text-white text-lg sm:text-xl leading-relaxed mb-6 text-pretty">
+              {copy.lede}
             </p>
-            <p className="text-md text-white/50 leading-relaxed mt-5 max-w-xl">
-              In your executive summary, we score eight dimensions of
-              architectural readiness. The full assessment goes deeper. You'll
-              be able to identify constraints, risks, dependencies, and the
-              decisions that matter most for your next stage of growth.
+            <p className="text-base text-white/50 leading-relaxed mt-5">
+              {copy.detail}
             </p>
-
-            {/*      <div className="border border-white/10 bg-white/5 p-5 mt-12">
-              <p className="font-mono-data text-[14px] text-white tracking-widest uppercase mb-3">
-                AI-assisted. Human-directed.
-              </p>
-
-              <p className="text-md text-white/75 leading-relaxed">
-                <strong className="text-white/90 font-medium">
-                  AI accelerates analysis. Experience guides decisions.
-                </strong>{" "}
-                <br />
-                We use AI to examine systems at speed—but architectural
-                decisions require context, judgment, and an understanding of
-                what can safely change now versus what needs to be protected.
-              </p>
-                <div className="border border-white/10 bg-white/5 p-5 mt-20">
-              <p className="font-mono-data text-[14px] text-white tracking-widest uppercase mb-3">
-                We use AI too
-              </p>
-              <p className="text-md text-white/75 leading-relaxed">
-                <strong className="text-white/90 font-medium">
-                  AI accelerates analysis. Experience guides decisions.
-                </strong>{" "}
-                <br /> We face the same challenges as any founder or engineering
-                lead. That's how balancing speed and risk became the basis of
-                our business.
-              </p>
-            </div> 
-            </div> */}
           </div>
-          {/* Score bars */}
-          <div ref={scoresRef} className=" bg-white/5 p-8">
-            <p className="font-mono-data text-[12px] text-white/40 tracking-widest uppercase mb-2">
-              Sample Architecture Readiness Report
-            </p>
-            <p className="text-xl font-semibold mb-6">
-              Gambit Fintech — Risk Assessment
-            </p>
-            {scores.map((s) => (
-              <ScoreBar
-                key={s.label}
-                label={s.label}
-                value={s.value}
-                animate={scoresVisible}
-              />
-            ))}
+
+          <div
+            ref={scoresRef}
+            className="lg:col-span-3 bg-white/5 p-4 sm:p-6 lg:p-10"
+          >
+            <Carousel
+              slides={slides}
+              eyebrow={`${SAMPLE_CLIENT} — sample data`}
+            />
           </div>
         </div>
       </div>
