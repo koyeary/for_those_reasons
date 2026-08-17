@@ -27,7 +27,9 @@ export type Risk = {
   title: string;
   meta: string;
   dimension: string;
-  principlarDays: number;
+  principalDays: number;
+  interestDaysPerMonth: number;
+  costNote: string;
 };
 
 export type RoadmapItem = {

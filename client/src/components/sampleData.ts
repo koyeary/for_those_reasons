@@ -52,6 +52,8 @@ export const sampleRisks: Risk[] = [
     meta: "Security · owner unassigned · open 94 days",
     dimension: "Security",
     principalDays: 10,
+    interestDaysPerMonth: 0,
+    costNote: "",
   },
   {
     id: "reconciliation",
@@ -82,6 +84,8 @@ export const sampleRisks: Risk[] = [
     meta: "Reliability · RTO stated but untested",
     dimension: "Reliability",
     principalDays: 10,
+    interestDaysPerMonth: 0,
+    costNote: "",
   },
   {
     id: "data-access",
@@ -123,6 +127,9 @@ export const sampleRisks: Risk[] = [
     title: "Onboarding runtime reaches maintenance-only support in April 2027",
     meta: "Technical debt · tracked, no action required this cycle",
     dimension: "Technical debt",
+    principalDays: 0,
+    costNote: "",
+    interestDaysPerMonth: 0,
   },
 ];
 

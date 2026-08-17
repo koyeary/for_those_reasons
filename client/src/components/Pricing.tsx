@@ -3,30 +3,48 @@ const Pricing = () => {
     <section className="py-24 px-6 lg:px-12 bg-muted">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-semibold leading-tight tracking-tight mb-3">
-          Transparent pricing
+          Straightforward pricing
         </h2>
         <p className="text-muted-foreground mb-12 max-w-lg">
-          We hate waiting for quotes, so we keep pricing as simple as possible.
-          For bespoke services, costs may vary.
+          Start with a focused assessment, or bring in fractional architecture
+          support as your team grows. Bespoke engagements are scoped separately.
         </p>
 
         <div className="grid md:grid-cols-3 gap-px bg-border">
           {[
             {
-              title: "Startup Architecture Assessment",
+              title: "Architecture & Technical Risk Review",
               price: "$3,500",
               unit: "flat rate",
               detail: "10 business days",
               features: [
-                "Full architecture assessment",
-                "Architecture health & risk analysis",
+                "Architecture & technical risk assessment",
                 "Scalability, security & reliability review",
+                "Multi-tenant & authentication review",
+                "Observability, testing & deployment review",
                 "Technical debt & change-readiness analysis",
                 "Prioritized action plan",
                 "1 working session",
               ],
               cta: "Schedule a call",
               highlight: false,
+            },
+            {
+              title: "Fractional Architect",
+              price: "From $6,000",
+              unit: "per month",
+              detail: "Month-to-month",
+              features: [
+                "Weekly architecture strategy",
+                "System & design reviews",
+                "Architecture decisions & technical guidance",
+                "Engineering team mentoring",
+                "Technical roadmap & planning",
+                "Security, QA & observability guidance",
+                "Async architecture support",
+              ],
+              cta: "Talk to an Architect",
+              highlight: true,
             },
             {
               title: "Technical Due Diligence",
@@ -43,22 +61,6 @@ const Pricing = () => {
                 "2 working sessions",
               ],
               cta: "Schedule a call",
-              highlight: true,
-            },
-            {
-              title: "Fractional Architect",
-              price: "From $4,000",
-              unit: "per month",
-              detail: "Minimum 2 months",
-              features: [
-                "Weekly architecture strategy",
-                "System & design reviews",
-                "Architecture decisions & technical guidance",
-                "Engineering team mentoring",
-                "Technical roadmap & planning",
-                "Async architecture support",
-              ],
-              cta: "Talk to an Architect",
               highlight: false,
             },
           ].map((tier) => (
@@ -73,6 +75,7 @@ const Pricing = () => {
               {tier.highlight && (
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-[var(--accent)]" />
               )}
+
               <p
                 className="font-mono-data text-[10px] tracking-widest uppercase mb-4"
                 style={{
@@ -83,9 +86,11 @@ const Pricing = () => {
               >
                 {tier.detail}
               </p>
+
               <h3 className="text-base font-semibold mb-5 leading-snug">
                 {tier.title}
               </h3>
+
               <div className="mb-6">
                 <span
                   className="text-3xl font-semibold"
@@ -104,6 +109,7 @@ const Pricing = () => {
                   {tier.unit}
                 </span>
               </div>
+
               <ul className="space-y-2.5 mb-8">
                 {tier.features.map((f) => (
                   <li
@@ -122,6 +128,7 @@ const Pricing = () => {
                   </li>
                 ))}
               </ul>
+
               <a
                 href="#contact"
                 className="mt-auto block text-center py-3 text-sm font-medium tracking-wide transition-colors duration-150"

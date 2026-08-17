@@ -4,17 +4,30 @@ const Services = () => {
       <div className="grid md:grid-cols-3 gap-px bg-border">
         {[
           {
-            title: "Startup Architecture Assessment",
+            title: "Architecture & Technical Risk Review",
             subtitle:
-              "A deep assessment of your architecture, designed to help you move quickly without accumulating avoidable risk.",
+              "A focused assessment of your architecture and technical risk, so you know what needs attention—and what doesn't.",
             deliverables: [
               "Architecture & system analysis",
-              "Risk & constraint assessment",
-              "Scalability, security & reliability review",
-              "Technical debt & change-readiness analysis",
-              "Prioritized recommendations",
+              "Security, scalability & reliability review",
+              "Tenant isolation & authentication review",
+              "Observability, testing & deployment review",
+              "Prioritized technical roadmap",
             ],
-            tag: "Most popular",
+            tag: "Start here",
+          },
+          {
+            title: "Fractional Architect",
+            subtitle:
+              "Ongoing architectural leadership to help you keep moving while making the technical decisions that matter for what's next.",
+            deliverables: [
+              "Architecture strategy & planning",
+              "System & design reviews",
+              "Architecture decisions & tradeoffs",
+              "Engineering team guidance",
+              "Ongoing technical support",
+            ],
+            tag: "Ongoing",
           },
           {
             title: "Technical Due Diligence",
@@ -27,20 +40,7 @@ const Services = () => {
               "Engineering process assessment",
               "Investor-ready executive summary",
             ],
-            tag: "Investors & fundraisers",
-          },
-          {
-            title: "Fractional Architect",
-            subtitle:
-              "Ongoing architectural leadership when you need senior technical judgment without hiring a full-time architect.",
-            deliverables: [
-              "Architecture strategy & planning",
-              "System & design reviews",
-              "Architecture decisions & tradeoffs",
-              "Engineering team guidance",
-              "Ongoing technical support",
-            ],
-            tag: "Ongoing",
+            tag: "High stakes",
           },
         ].map((service) => (
           <div key={service.title} className="bg-card p-8 flex flex-col">
@@ -78,7 +78,7 @@ const Services = () => {
 
       <p className="text-md text-center text-muted-foreground mt-8 leading-relaxed">
         Need something different? Ask about custom assessments, architecture
-        workshops, or ongoing technical advisory.
+        workshops, or technical advisory.
       </p>
     </section>
   );

@@ -25,10 +25,10 @@ const RISKS_CLOSED = 9;
 
 const copy = {
   eyebrow: "due diligence",
-  heading: "Architectural Fitness Report",
-  lede: "Our in-depth due diligence assessment is a clear picture of where risk is accumulating, where architecture is strong, and whether your choices and situation are aligned with your strategy. Sample data.",
+  heading: "Architecture and Technical Risk Review",
+  lede: "The Architectural Fitness Report",
   detail:
-    "In your executive summary, we score eight dimensions of architectural readiness. The full assessment goes deeper. You'll be able to identify constraints, risks, dependencies, and the decisions that matter most for your next stage of growth. The included items represent only a part of the final deliverable.",
+    "The assessment goes beyond the scorecard. It gives you a clear view of your architectural readiness, the risks and constraints that could affect your next stage of growth, and a prioritized roadmap for what to address next. The full report provides the analysis, evidence, and recommendations behind those findings.",
 };
 
 const Assessment = ({
@@ -97,7 +97,7 @@ const Assessment = ({
             <p className="text-white text-lg sm:text-xl leading-relaxed mb-6 text-pretty">
               {copy.lede}
             </p>
-            <p className="text-base text-white/50 leading-relaxed mt-5">
+            <p className="text-lg text-white/50 leading-relaxed mt-5">
               {copy.detail}
             </p>
           </div>
