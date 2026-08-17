@@ -1,4 +1,4 @@
-import type { ProjectionPoint, RoadmapPhase } from "./types";
+import type { ProjectionPoint, RoadmapPhase } from "../../types";
 import { bandFor } from "./scoreBands";
 
 type RoadmapSlideProps = {

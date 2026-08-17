@@ -29,13 +29,11 @@ const About = () => {
               made.
             </p>
 
-            <p>
-              <strong className="text-lg leading-tight font-medium">
-                You need another set of eyes to stay on top of risk and weave
-                necessary technical debt into your longterm strategy. Instead of
-                becoming a set of hurdles, it can ground you as your velocity
-                increases.
-              </strong>
+            <p className="text-lg text-muted-foreground leading-tight mb-6">
+              You need another set of eyes to stay on top of risk and weave
+              necessary technical debt into your longterm strategy. Instead of
+              becoming a set of hurdles, it can ground you as your velocity
+              increases.
             </p>
           </div>
         </div>

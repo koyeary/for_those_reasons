@@ -4,7 +4,7 @@ import type {
   Risk,
   RoadmapPhase,
   Score,
-} from "./types";
+} from "./../types";
 
 export const SAMPLE_CLIENT = "Gambit Fintech";
 

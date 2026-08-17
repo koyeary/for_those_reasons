@@ -1,4 +1,4 @@
-import type { Risk } from "./types";
+import type { Risk } from "./../../types";
 import { severityLabels, severityStyles } from "./scoreBands";
 
 type RiskRegisterSlideProps = {

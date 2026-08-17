@@ -12,12 +12,11 @@ import {
   sampleRisks,
   sampleScores,
 } from "./sampleData";
-import type { Score, ScoreBarProps } from "./types";
+import type { ScoreBarProps } from "./../types";
 
 type AssessmentProps = {
   scoresRef: RefObject<HTMLDivElement | null>;
   scoresVisible: boolean;
-  scores: Score[];
   ScoreBar: ComponentType<ScoreBarProps>;
 };
 
@@ -26,10 +25,10 @@ const RISKS_CLOSED = 9;
 
 const copy = {
   eyebrow: "due diligence",
-  heading: "Readiness report",
-  lede: "A clear picture of where risk is accumulating, where architecture is strong, and how choices you make today will shape tomorrow's growth. Sample data.",
+  heading: "Architectural Fitness Report",
+  lede: "Our in-depth due diligence assessment is a clear picture of where risk is accumulating, where architecture is strong, and whether your choices and situation are aligned with your strategy. Sample data.",
   detail:
-    "In your executive summary, we score eight dimensions of architectural readiness. The full assessment goes deeper. You'll be able to identify constraints, risks, dependencies, and the decisions that matter most for your next stage of growth.",
+    "In your executive summary, we score eight dimensions of architectural readiness. The full assessment goes deeper. You'll be able to identify constraints, risks, dependencies, and the decisions that matter most for your next stage of growth. The included items represent only a part of the final deliverable.",
 };
 
 const Assessment = ({

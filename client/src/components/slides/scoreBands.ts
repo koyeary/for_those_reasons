@@ -1,3 +1,4 @@
+import { Severity } from "../../types";
 export type BandId = "low" | "medium" | "high" | "critical";
 
 export type Band = {
@@ -5,7 +6,7 @@ export type Band = {
   label: string;
   min: number;
   hex: string;
-  barClass: string;
+  obligation: string;
 };
 
 export const scoreBands: Band[] = [

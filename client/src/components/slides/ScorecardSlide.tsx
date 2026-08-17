@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { Metric, Score, ScoreBarProps } from "./types";
+import type { Metric, Score, ScoreBarProps } from "./../../types";
 import { scoreBands } from "./scoreBands";
 
 type ScorecardSlideProps = {

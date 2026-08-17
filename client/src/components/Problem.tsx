@@ -71,13 +71,15 @@ const Problem = () => {
             </div>
             <div className="my-auto">
               <h2 className="text-3xl md:text-4xl w-100 font-semibold leading-[1.1] tracking-tight mb-4">
-                You don't need to build for perfection, you need to build for
-                what's <em>next</em>.
+                Fractional architecture helps you maintain momentum while
+                tackling technical risk.{" "}
+                {/* You don't need to build for perfection,
+                you need to build for what's <em>next</em>. */}
               </h2>
-              <p className="text-lg text-muted-foreground mb-5 leading-tight">
+              {/*   <p className="text-lg text-muted-foreground mb-5 leading-tight">
                 Fractional architecture helps you maintain momentum while
                 tackling technical risk.
-              </p>
+              </p> */}
             </div>
           </div>
         </div>

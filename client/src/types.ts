@@ -3,6 +3,8 @@ export type Score = {
   value: number;
 };
 
+export type Disposition = "Remediate" | "Contain" | "Accept";
+
 export type ScoreBarProps = {
   label: string;
   value: number;
@@ -24,6 +26,8 @@ export type Risk = {
   severity: Severity;
   title: string;
   meta: string;
+  dimension: string;
+  principlarDays: number;
 };
 
 export type RoadmapItem = {

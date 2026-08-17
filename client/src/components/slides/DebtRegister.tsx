@@ -1,7 +1,5 @@
-import { useState } from "react";
-
-type Severity = "info" | "low" | "medium" | "high" | "critical";
-type Disposition = "Remediate" | "Contain" | "Accept";
+/* import { useState } from "react";
+import { Severity } from "../../types";
 
 const SEVERITY: Record<Severity, string> = {
   info: "#6DB3F2",
@@ -23,7 +21,7 @@ interface DebtItem {
   category: string;
   severity: Severity;
   disposition: Disposition;
-  /** because … when … then … */
+
   because: string;
   when: string;
   then: string;
@@ -127,7 +125,7 @@ const SEVERITY_ORDER: Severity[] = [
 const totalPrincipal = ITEMS.reduce((n, d) => n + d.principalDays, 0);
 const totalInterest = ITEMS.reduce((n, d) => n + d.interestDaysPerMonth, 0);
 
-/** Log scale so a one-month payback and a forty-month payback share a rail. */
+/** Log scale so a one-month payback and a forty-month payback share a rail. 
 const railWidth = (months: number) =>
   `${Math.min(100, (Math.log(months + 1) / Math.log(49)) * 100)}%`;
 
@@ -142,7 +140,7 @@ export default function DebtRegister() {
 
   return (
     <>
-      {/* Header */}
+   
       <header className="mb-7">
         <p
           className="mt-3 max-w-2xl text-sm leading-relaxed"
@@ -154,7 +152,7 @@ export default function DebtRegister() {
         </p>
       </header>
 
-      {/* Balance summary */}
+      {/* Balance summary }
       <div
         className="mb-7 flex flex-wrap gap-x-10 gap-y-4 border-y py-4"
         style={{ borderColor: RULE }}
@@ -169,7 +167,7 @@ export default function DebtRegister() {
         <Figure label="Recommended for acceptance" value="1 of 6" />
       </div>
 
-      {/* Sort */}
+      {/* Sort }
       <div className="mb-4 flex items-center gap-3">
         <span
           className="text-xs uppercase"
@@ -195,7 +193,7 @@ export default function DebtRegister() {
         ))}
       </div>
 
-      {/* Rows */}
+      {/* Rows }
       <ol className="space-y-px">
         {rows.map((d) => (
           <li
@@ -203,7 +201,7 @@ export default function DebtRegister() {
             className="grid gap-x-6 gap-y-4 border-t py-5 md:grid-cols-[minmax(0,1fr)_15rem]"
             style={{ borderColor: RULE }}
           >
-            {/* Finding */}
+            {/* Finding }
             <div className="flex gap-4">
               <span
                 aria-hidden
@@ -246,7 +244,7 @@ export default function DebtRegister() {
               </div>
             </div>
 
-            {/* Ledger */}
+            {/* Ledger }
             <div className="pl-5 md:pl-0">
               <div className="flex justify-between text-sm">
                 <span style={{ color: MUTED }}>Principal</span>
@@ -293,7 +291,7 @@ export default function DebtRegister() {
         ))}
       </ol>
 
-      {/* Method */}
+      {/* Method }
       <footer
         className="mt-8 border-t pt-5 text-xs leading-relaxed"
         style={{ borderColor: RULE, color: MUTED }}
@@ -351,3 +349,4 @@ function Cue({ children }: { children: React.ReactNode }) {
     </span>
   );
 }
+ */
